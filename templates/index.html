@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <title>QR Code Generator</title>
+    </head>
+    <body>
+        <!-- Title -->
+        <header class="bar">
+        <div class="title">
+            <h1>QR Code Generator</h1>
+        </div>
+        </header>
+
+        <!-- Dashboard title -->
+        <div class="dashboard">
+            <h1>Dashboard</h1>
+            <form action="/delete_all" method="post">
+                <button type="submit" class="clear">Clear all QR Codes</button>
+            </form>
+        </div>
+        <!-- Create QR Code -->
+        <div class="box">
+            <h2 class="box-title">Create new QR Code</h2>
+
+            <form action="/create" method="post">
+                <div class="create">
+                    <label for="link">Enter URL or Text</label>
+                    <input 
+                    type="url"
+                    id="link"
+                    name="link"
+                    placeholder="https://example.com"
+                    required>   
+                </div> 
+                <div class="filename">
+                    <label for="filename">Filename</label>
+                    <input
+                    type="text"
+                    id="filename"
+                    name="filename"
+                    placeholder="my_awesome_link"
+                    required
+                    >
+                </div>
+                <button type="submit" class="generate">Generate QR Code</button>
+            </form>
+        </div>
+        <div class="gallery">
+            <h2 class="gallery-title">Saved QR Codes ({{ rows|length }})</h2>
+            {% if rows %}
+                <div class="qr-grid">
+                    {% for qr in rows %}
+                        <div class="qr-card">
+                            <div class="qr-code">
+                                <img src="/view-qr/{{ qr['filename'] }}" alt="QR Code">
+                            </div>
+                            <div class="qr-info">
+                                <h3 class="qr-filename" title="{{ qr['filename'] }}">{{ qr['filename'] }}</h3>
+                                <form action="/delete/{{ qr['id'] }}" method="post">
+                                    <button class="delete">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+            <div class="empty">
+                <p>There are currently no QR codes. Try creating your first one!</p>
+            </div>
+            {% endif %}
+        </div>
+    </body>
+</html>
